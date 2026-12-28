@@ -1,0 +1,15 @@
+{
+  "nextBookId": 4,
+  "nextReviewId": 5,
+  "books": [
+    { "id": 1, "title": "The Hobbit", "author": "J.R.R. Tolkien", "year": 1937 },
+    { "id": 2, "title": "Frankenstein", "author": "Mary Shelley", "year": 1818 },
+    { "id": 3, "title": "Things Fall Apart", "author": "Chinua Achebe", "year": 1958 }
+  ],
+  "reviews": [
+    { "id": 1, "bookId": 1, "reviewer": "Sam", "rating": 5, "text": "A perfect adventure story." },
+    { "id": 2, "bookId": 1, "reviewer": "Priya", "rating": 4, "text": "Slow start, great dragon." },
+    { "id": 3, "bookId": 2, "reviewer": "Alex", "rating": 5, "text": "Sadder and smarter than the films." },
+    { "id": 4, "bookId": 3, "reviewer": "Jo", "rating": 4, "text": "Short, sharp and moving." }
+  ]
+}

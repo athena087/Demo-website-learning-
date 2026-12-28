@@ -1,0 +1,20 @@
+{
+  "name": "book-reviews-demo",
+  "version": "1.0.0",
+  "description": "A small dynamic website for learning: Express REST API + AJAX frontend",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}

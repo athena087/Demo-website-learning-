@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones show a shrunken desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book reviews</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- type="module" allows import/export, and waits for the HTML to load first. -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Book reviews</h1>
+  </header>
+
+  <!-- Messages appear here. role="status" makes screen readers announce them. -->
+  <p id="message" role="status"></p>
+
+  <main>
+    <section aria-labelledby="books-heading">
+      <h2 id="books-heading">Books</h2>
+
+      <label for="search">Search by title or author</label>
+      <input type="search" id="search">
+
+      <!-- Empty on purpose: render.js fills this in with data from the API. -->
+      <ul id="book-list"></ul>
+
+      <details id="add-book">
+        <summary>Add a book</summary>
+        <!-- Each input's name becomes a property name in the JSON we send. -->
+        <form id="book-form">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="200" required>
+
+          <label for="author">Author</label>
+          <input id="author" name="author" maxlength="100" required>
+
+          <label for="year">Year published</label>
+          <input id="year" name="year" type="number" min="0" step="1" required>
+
+          <button type="submit">Add book</button>
+        </form>
+      </details>
+    </section>
+
+    <section aria-label="Selected book">
+      <p id="no-book">Choose a book to read its reviews.</p>
+
+      <div id="book-detail" hidden>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p id="detail-info"></p>
+
+        <h3>Reviews</h3>
+        <ul id="review-list"></ul>
+
+        <h3>Add your review</h3>
+        <form id="review-form">
+          <label for="reviewer">Your name</label>
+          <input id="reviewer" name="reviewer" maxlength="100" required>
+
+          <label for="rating">Rating</label>
+          <select id="rating" name="rating">
+            <option value="5">5 – Loved it</option>
+            <option value="4">4 – Liked it</option>
+            <option value="3">3 – It was okay</option>
+            <option value="2">2 – Not for me</option>
+            <option value="1">1 – Disliked it</option>
+          </select>
+
+          <label for="text">Review</label>
+          <textarea id="text" name="text" rows="3" maxlength="1000" required></textarea>
+
+          <button type="submit">Post review</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Note: Anything in /public is the client side code 
+- all this runs on the users browser 
+

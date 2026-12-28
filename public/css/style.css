@@ -1,0 +1,158 @@
+/* Custom properties (CSS variables): change a colour here and it changes everywhere. */
+:root {
+  --ink: #1d2b2a;
+  --muted: #566664;
+  --page: #eef3f1;
+  --panel: #ffffff;
+  --line: #c3d0cc;
+  --accent: #0b5d51;
+  --error: #a32020;
+}
+
+/* Make width include padding and border, which makes sizes easier to predict. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header {
+  padding: 1rem;
+  background: var(--accent);
+  color: white;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+h3 { margin-top: 1.5rem; font-size: 1.1rem; }
+
+/* ---------- Layout: mobile first ----------
+   The default is one column, for small screens. */
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* On screens at least 45rem wide, put the two sections side by side. */
+@media (min-width: 45rem) {
+  main {
+    grid-template-columns: 20rem 1fr;
+    align-items: start;
+  }
+}
+
+section {
+  min-width: 0; /* lets long words wrap instead of stretching the grid */
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Message bar ---------- */
+#message {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: white;
+}
+
+#message.error { background: var(--error); }
+#message:empty { display: none; }
+
+/* ---------- Lists ---------- */
+ul {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#book-list button {
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+#book-list button:hover { background: var(--page); }
+
+/* main.js sets aria-current on the selected book. */
+#book-list button[aria-current="true"] {
+  background: var(--page);
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+#book-list small {
+  display: block;
+  color: var(--muted);
+}
+
+#review-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#review-list p { margin: 0.25rem 0; }
+
+.stars { color: var(--accent); }
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.25rem;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button.quiet {
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  background: none;
+  color: var(--accent);
+}
+
+summary { cursor: pointer; font-weight: 600; }
+
+/* Show keyboard users which control is active. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
